@@ -1,0 +1,10 @@
+**/target/
+!**/target/*.jar
+.git/
+.github/
+.idea/
+*.iml
+*.md
+docker-compose.yml
+.gitignore
+.dockerignore
