@@ -116,6 +116,18 @@
                     <plugin>
                         <groupId>org.apache.maven.plugins</groupId>
                         <artifactId>maven-failsafe-plugin</artifactId>
+                        <configuration>
+                            <!--
+                                Failsafe runs after the `package` phase, by which point the
+                                Spring Boot `repackage` goal has replaced the module's primary
+                                artifact with an executable fat jar (application classes live
+                                under BOOT-INF/classes/). Left to its default, Failsafe would put
+                                that fat jar on the test classpath and fail to load the app's own
+                                classes (NoClassDefFoundError). Pointing it back at the exploded
+                                output directory keeps the integration-test classpath flat.
+                            -->
+                            <classesDirectory>${project.build.outputDirectory}</classesDirectory>
+                        </configuration>
                         <executions>
                             <execution>
                                 <goals>
